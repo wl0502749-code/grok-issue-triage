@@ -1,0 +1,76 @@
+{
+  "repo": "owner/name",
+  "model": "grok-4.7",
+  "generated_at": "2026-01-01T00:00:00.000Z",
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0
+  },
+  "results": [
+    {
+      "number": 1,
+      "title": "App crashes on startup",
+      "url": "https://github.com/owner/name/issues/1",
+      "type": "bug",
+      "duplicate_of": null,
+      "labels": [
+        "bug",
+        "crash"
+      ],
+      "applicable_labels": [
+        "bug"
+      ],
+      "priority": "P0",
+      "summary": "Startup crash blocks all users.",
+      "reason": "The app fails before the main window opens."
+    },
+    {
+      "number": 2,
+      "title": "Crash at launch on Windows",
+      "url": "https://github.com/owner/name/issues/2",
+      "type": "duplicate",
+      "duplicate_of": 1,
+      "labels": [
+        "bug"
+      ],
+      "applicable_labels": [
+        "bug"
+      ],
+      "priority": "P1",
+      "summary": "Reports the same startup crash as #1.",
+      "reason": "Same symptoms as #1."
+    },
+    {
+      "number": 3,
+      "title": "Add dark mode",
+      "url": "https://github.com/owner/name/issues/3",
+      "type": "feature",
+      "duplicate_of": null,
+      "labels": [
+        "enhancement"
+      ],
+      "applicable_labels": [
+        "enhancement"
+      ],
+      "priority": "P3",
+      "summary": "Request for a dark color theme.",
+      "reason": "New capability, not urgent."
+    },
+    {
+      "number": 4,
+      "title": "How do I configure the cache?",
+      "url": "https://github.com/owner/name/issues/4",
+      "type": "question",
+      "duplicate_of": null,
+      "labels": [
+        "question"
+      ],
+      "applicable_labels": [],
+      "priority": "P2",
+      "summary": "User asks how to configure caching.",
+      "reason": "Asks for help rather than reporting a defect."
+    }
+  ],
+  "failed": []
+}

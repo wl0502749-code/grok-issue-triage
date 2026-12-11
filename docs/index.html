@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>grok-issue-triage</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>grok-issue-triage</h1>
+  <img src="cover.png" alt="grok-issue-triage cover">
+  <p>Triage open GitHub issues with Grok: type, possible duplicates, labels, priority, and a one-sentence summary.</p>
+  <p class="note">Illustrative sample only. This table is hand-written example data, not the output of a real run.</p>
+  <div id="report">Loading sample report…</div>
+  <p><a href="https://github.com/wl0502749-code/grok-issue-triage">Source on GitHub</a></p>
+  <script>
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const typeOf = (r) => r.type === "duplicate" && r.duplicate_of != null ? `duplicate of #${esc(r.duplicate_of)}` : esc(r.type);
+    fetch("sample-report.json")
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then((data) => {
+        const rows = Array.isArray(data) ? data : data.results;
+        document.getElementById("report").innerHTML =
+          "<table><tr><th>Issue</th><th>Type</th><th>Priority</th><th>Suggested labels</th><th>Summary</th><th>Reason</th></tr>" +
+          rows.map((r) => `<tr><td><a href="${esc(r.url)}">#${esc(r.number)}</a> ${esc(r.title)}</td><td>${typeOf(r)}</td><td>${esc(r.priority)}</td><td>${esc((r.labels || []).join(", "))}</td><td>${esc(r.summary)}</td><td>${esc(r.reason)}</td></tr>`).join("") +
+          "</table>";
+      })
+      .catch(() => { document.getElementById("report").textContent = "Sample report unavailable."; });
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "grok-issue-triage",
+  "version": "0.1.0",
+  "description": "Triage open GitHub issues with Grok: type, possible duplicates, labels, priority, and a one-sentence summary.",
+  "type": "module",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/wl0502749-code/grok-issue-triage.git" },
+  "homepage": "https://wl0502749-code.github.io/grok-issue-triage/",
+  "engines": { "node": ">=20" },
+  "bin": { "grok-issue-triage": "dist/cli.js" },
+  "files": ["dist", "prompts", "examples", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit -p tsconfig.test.json",
+    "check:readme": "node scripts/check-readme-links.mjs",
+    "test": "vitest run",
+    "start": "node dist/cli.js",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
